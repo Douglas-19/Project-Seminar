@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Tester</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Typing Speed Tester</h1>
+        <button id="theme-toggle">Toggle Theme</button>
+
+        <p id="quote">
+            Practice makes perfect. Keep typing every day to improve your typing speed and accuracy.
+        </p>
+       <div class="progress-bar">
+       <div id="progress"></div></div>
+        <textarea 
+            id="input" 
+            placeholder="Start typing here...">
+        </textarea>
+
+        <div class="result">
+            <div class="timer-circle">
+            <span id="time">60</span> </div>
+            <p>WPM: <span id="wpm">0</span></p>
+            <p>Accuracy: <span id="accuracy">0</span>%</p>
+        </div>
+
+        <button id="reset">Reset</button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
