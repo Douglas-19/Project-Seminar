@@ -1,0 +1,678 @@
+/* =========================================
+   STUDYFLOW AI — CRIMSON NIGHT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background:
+        linear-gradient(rgba(5, 3, 5, 0.55), rgba(5, 3, 5, 0.75)),
+        url("./images/yes.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    color: #ffffff;
+}
+
+/* =========================================
+   BACKGROUND ATMOSPHERE
+========================================= */
+
+
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 10%,
+            rgba(150, 0, 25, 0.22),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 5% 90%,
+            rgba(120, 0, 20, 0.2),
+            transparent 40%
+        );
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.layout {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    flex-shrink: 0;
+
+    background: rgba(8, 7, 10, 0.95);
+    border-right: 1px solid #68101e;
+
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.brand-cloud {
+    font-size: 65px;
+    color: #e00028;
+
+    filter: drop-shadow(0 0 15px rgba(230, 0, 35, 0.6));
+
+    animation: cloudGlow 3s ease-in-out infinite;
+}
+
+@keyframes cloudGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(230, 0, 35, 0.3));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 20px rgba(230, 0, 35, 0.8));
+    }
+}
+
+.sidebar h2 {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -1px;
+}
+
+.sidebar h2 span {
+    color: #e00028;
+}
+
+/* Navigation */
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #b5adb5;
+
+    padding: 14px;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    border: 1px solid transparent;
+    transition: 0.25s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: white;
+    background: rgba(180, 0, 25, 0.16);
+    border-color: #a90020;
+
+    box-shadow: 0 0 15px rgba(200, 0, 30, 0.15);
+}
+
+/* Sidebar footer */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+
+    border-top: 1px solid #3b2229;
+
+    text-align: center;
+    color: #aaa0a7;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.sidebar-footer span {
+    font-size: 11px;
+    color: #d02a40;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+
+    max-width: none;
+    margin: 0;
+
+    padding: 35px;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 35px;
+}
+
+.welcome {
+    color: #e51d35;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+}
+
+.subtitle {
+    color: #aaa2aa;
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.profile {
+    background: linear-gradient(135deg, #d00024, #52000c);
+
+    color: white;
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-weight: bold;
+
+    border: 1px solid #e22b40;
+
+    box-shadow: 0 0 20px rgba(200, 0, 30, 0.3);
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    margin-bottom: 28px;
+}
+
+.card,
+.panel {
+    background: rgba(17, 14, 18, 0.91);
+
+    border: 1px solid #70202c;
+    border-radius: 13px;
+
+    padding: 24px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+    backdrop-filter: blur(10px);
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+
+    transition: 0.25s ease;
+}
+
+.card::after {
+    content: "☁";
+
+    position: absolute;
+    right: -8px;
+    bottom: -30px;
+
+    font-size: 100px;
+
+    color: rgba(210, 0, 35, 0.16);
+
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #e00028;
+
+    box-shadow: 0 0 20px rgba(200, 0, 30, 0.15);
+}
+
+.card p {
+    color: #b5adb5;
+    font-size: 13px;
+}
+
+.card h2 {
+    font-size: 34px;
+    margin: 15px 0 8px;
+
+    font-weight: 800;
+    color: white;
+}
+
+.card span {
+    color: #e22a40;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   CONTENT GRID
+========================================= */
+
+.content-grid {
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+
+    margin-bottom: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    font-size: 19px;
+    color: white;
+}
+
+.panel-heading p {
+    color: #aaa0aa;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    background: linear-gradient(135deg, #d00024, #790015);
+
+    color: white;
+    border: 1px solid #e52a40;
+
+    padding: 12px 17px;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+    font-family: inherit;
+    font-size: 13px;
+
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: #ed002b;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 0 18px rgba(220, 0, 30, 0.35);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.empty {
+    color: #918891;
+    font-size: 14px;
+    padding: 20px 0;
+}
+
+/* =========================================
+   AI ASSISTANT
+========================================= */
+
+.ai-panel {
+    background:
+        radial-gradient(
+            circle at 95% 45%,
+            rgba(190, 0, 35, 0.2),
+            transparent 45%
+        ),
+        rgba(12, 8, 12, 0.92);
+
+    border: 1px solid #b4142c;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-panel h2 {
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.ai-panel p {
+    color: #c0b6be;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.panel-icon {
+    color: #e00028;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+#aiStatus {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #ef4053;
+    font-weight: 600;
+}
+
+/* =========================================
+   TASKS
+========================================= */
+
+#taskList,
+#subjectList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#taskList > div,
+#subjectList > div {
+    background: rgba(30, 22, 27, 0.85);
+
+    border: 1px solid #39282f;
+    border-radius: 9px;
+
+    padding: 15px;
+
+    color: #eee8ed;
+
+    transition: 0.2s ease;
+}
+
+#taskList > div:hover,
+#subjectList > div:hover {
+    border-color: #b91d35;
+}
+
+/* =========================================
+   WEEKLY SCHEDULE
+========================================= */
+
+.schedule-panel {
+    margin-bottom: 25px;
+}
+
+.schedule-panel h2 {
+    font-size: 20px;
+}
+
+#aiResult {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-top: 20px;
+}
+
+#aiResult:empty {
+    display: none;
+}
+
+.schedule-card {
+    background: rgba(25, 17, 22, 0.95);
+
+    border: 1px solid #57232e;
+    border-radius: 12px;
+
+    padding: 18px;
+
+    transition: 0.25s ease;
+}
+
+.schedule-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #e00028;
+
+    box-shadow: 0 0 18px rgba(200, 0, 30, 0.15);
+}
+
+.schedule-card h3 {
+    color: #ed3047;
+    font-size: 16px;
+
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #54232c;
+}
+
+.schedule-sessions p {
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: #c8bdc5;
+
+    padding: 8px 0;
+
+    border-bottom: 1px solid #33252c;
+}
+
+.schedule-sessions p:last-child {
+    border-bottom: none;
+}
+
+/* =========================================
+   SUBJECTS
+========================================= */
+
+.subjects-panel {
+    min-height: 150px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.main-footer {
+    text-align: center;
+
+    color: #74656e;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    padding: 25px 0;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #100d10;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #841326;
+    border-radius: 10px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    #aiResult {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+
+        padding: 20px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .brand-cloud {
+        font-size: 40px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #aiResult {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .card,
+    .panel {
+        padding: 18px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* Navigation positioning */
+
+.main-content section,
+.ai-panel {
+    scroll-margin-top: 25px;
+}

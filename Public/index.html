@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember AI — Your Path, Your Progress</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-cloud">☁</div>
+            <h2>EMBER <span>AI.</span></h2>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">⌂ Dashboard</a>
+            <a href="#subjects">▤ My Subjects</a>
+            <a href="#schedule">▦ Study Schedule</a>
+            <a href="#progress">↗ Progress</a>
+            <a href="#assistant">✦ AI Assistant</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Study harder...</p>
+            <p>Dream bigger.</p>
+            <span>— EMBER AI</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main-content" id="dashboard">
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <p class="welcome">YOUR LEARNING SPACE</p>
+                <h1>Welcome back, Student 👋</h1>
+                <p class="subtitle">Ready to make today productive?</p>
+            </div>
+
+            <div class="profile">S</div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats" id="progress">
+
+            <div class="card">
+                <p>Total Subjects</p>
+                <h2 id="subjectCount">0</h2>
+                <span>Active subjects →</span>
+            </div>
+
+            <div class="card">
+                <p>Tasks Completed</p>
+                <h2 id="completedCount">0</h2>
+                <span>Keep going! →</span>
+            </div>
+
+            <div class="card">
+                <p>Study Hours</p>
+                <h2>0 hrs</h2>
+                <span>This week →</span>
+            </div>
+
+            <div class="card">
+                <p>Daily Progress</p>
+                <h2 id="progressPercent">0%</h2>
+                <span>Tasks completed →</span>
+            </div>
+
+        </section>
+
+
+        <!-- AI AND TASKS -->
+        <section class="content-grid">
+
+            <!-- AI ASSISTANT -->
+            <div class="panel ai-panel" id="assistant">
+
+                <div class="panel-icon">✦</div>
+
+                <h2>AI Study Assistant</h2>
+
+                <p>
+                    Let artificial intelligence organise your subjects,
+                    prioritise pending tasks and create a personalised
+                    weekly study schedule.
+                </p>
+
+                <button id="generateBtn">
+                    ✦ Generate Study Plan →
+                </button>
+
+                <p id="aiStatus"></p>
+
+            </div>
+
+
+            <!-- TASKS -->
+            <div class="panel tasks-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Today's Tasks</h2>
+                        <p>Your daily learning goals</p>
+                    </div>
+
+                    <button id="addTaskBtn">+ Add Task</button>
+
+                </div>
+
+                <div id="taskList">
+                    <p class="empty">No tasks yet. Add your first task!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEEKLY SCHEDULE -->
+        <section class="panel schedule-panel" id="schedule">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>📅 My Study Schedule</h2>
+                    <p>Your personalised weekly learning timetable</p>
+                </div>
+
+            </div>
+
+            <div id="aiResult">
+                <p class="empty">
+                    No study plan generated yet.
+                    Visit your AI Assistant to create one!
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECTS -->
+        <section class="panel subjects-panel" id="subjects">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>My Subjects</h2>
+                    <p>Manage your learning areas</p>
+                </div>
+
+                <button id="addSubjectBtn">+ Add Subject</button>
+
+            </div>
+
+            <div id="subjectList">
+                <p class="empty">No subjects added yet.</p>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            EMBER AI · YOUR PATH. YOUR PROGRESS.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
